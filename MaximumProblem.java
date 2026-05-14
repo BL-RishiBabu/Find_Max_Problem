@@ -1,3 +1,7 @@
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 public class MaximumProblem {
     public static void main(String[] args) {
 
@@ -19,10 +23,10 @@ class GenericMaximum<T extends Comparable<T>> {
         return GenericMaximum.testMaximum(x, y, z);
     }
 
-    public static <T extends Comparable<T>> T testMaximum(T x, T y, T z) {
-        T max = x;
-        if (y.compareTo(max) > 0) max = y;
-        if (z.compareTo(max) > 0) max = z;
-        return max;
+    @SafeVarargs
+    public static <T extends Comparable<T>> T testMaximum(T... values) {
+        List<T> list = Arrays.asList(values);
+        Collections.sort(list);
+        return list.get(list.size() - 1);
     }
 }
