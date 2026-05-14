@@ -1,32 +1,34 @@
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 
 public class MaximumProblem {
     public static void main(String[] args) {
 
-        GenericMaximum<Integer> intMax = new GenericMaximum<>(3, 4, 5);
+        FinalGenericMaximum<Integer> intMax = new FinalGenericMaximum<>(3, 4, 5);
         System.out.println("Max: " + intMax.testMaximum());
     }
 }
 
-class GenericMaximum<T extends Comparable<T>> {
-    T x, y, z;
+class FinalGenericMaximum<T extends Comparable<T>> {
+    T[] values;
 
-    public GenericMaximum(T x, T y, T z) {
-        this.x = x;
-        this.y = y;
-        this.z = z;
+    @SafeVarargs
+    public FinalGenericMaximum(T... values) {
+        this.values = values;
     }
 
     public T testMaximum() {
-        return GenericMaximum.testMaximum(x, y, z);
+        T max = testMaximum(values);
+        printMax(max);
+        return max;
     }
 
     @SafeVarargs
     public static <T extends Comparable<T>> T testMaximum(T... values) {
-        List<T> list = Arrays.asList(values);
-        Collections.sort(list);
-        return list.get(list.size() - 1);
+        Arrays.sort(values);
+        return values[values.length - 1];
+    }
+
+    public static <T> void printMax(T max) {
+        System.out.println("The maximum value is: " + max);
     }
 }
